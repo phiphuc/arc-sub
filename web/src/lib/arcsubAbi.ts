@@ -1,0 +1,167 @@
+export const arcSubAbi = [
+  // ─── Write Functions ───
+  {
+    name: "createPlan",
+    type: "function",
+    stateMutability: "nonpayable",
+    inputs: [
+      { name: "_name", type: "string" },
+      { name: "_token", type: "address" },
+      { name: "_price", type: "uint256" },
+      { name: "_interval", type: "uint256" },
+    ],
+    outputs: [{ name: "planId", type: "uint256" }],
+  },
+  {
+    name: "subscribe",
+    type: "function",
+    stateMutability: "nonpayable",
+    inputs: [{ name: "_planId", type: "uint256" }],
+    outputs: [],
+  },
+  {
+    name: "cancel",
+    type: "function",
+    stateMutability: "nonpayable",
+    inputs: [{ name: "_planId", type: "uint256" }],
+    outputs: [],
+  },
+  {
+    name: "charge",
+    type: "function",
+    stateMutability: "nonpayable",
+    inputs: [
+      { name: "_subscriber", type: "address" },
+      { name: "_planId", type: "uint256" },
+    ],
+    outputs: [],
+  },
+  {
+    name: "deactivatePlan",
+    type: "function",
+    stateMutability: "nonpayable",
+    inputs: [{ name: "_planId", type: "uint256" }],
+    outputs: [],
+  },
+  // ─── Read Functions ───
+  {
+    name: "plans",
+    type: "function",
+    stateMutability: "view",
+    inputs: [{ name: "", type: "uint256" }],
+    outputs: [
+      { name: "id", type: "uint256" },
+      { name: "merchant", type: "address" },
+      { name: "token", type: "address" },
+      { name: "price", type: "uint256" },
+      { name: "interval", type: "uint256" },
+      { name: "name", type: "string" },
+      { name: "active", type: "bool" },
+    ],
+  },
+  {
+    name: "subscriptions",
+    type: "function",
+    stateMutability: "view",
+    inputs: [
+      { name: "", type: "uint256" },
+      { name: "", type: "address" },
+    ],
+    outputs: [
+      { name: "planId", type: "uint256" },
+      { name: "subscriber", type: "address" },
+      { name: "nextPaymentAt", type: "uint256" },
+      { name: "active", type: "bool" },
+      { name: "totalPaid", type: "uint256" },
+      { name: "paymentCount", type: "uint256" },
+    ],
+  },
+  {
+    name: "getMerchantPlans",
+    type: "function",
+    stateMutability: "view",
+    inputs: [{ name: "_merchant", type: "address" }],
+    outputs: [{ name: "", type: "uint256[]" }],
+  },
+  {
+    name: "getUserSubscribedPlans",
+    type: "function",
+    stateMutability: "view",
+    inputs: [{ name: "_user", type: "address" }],
+    outputs: [{ name: "", type: "uint256[]" }],
+  },
+  {
+    name: "getPlanSubscribers",
+    type: "function",
+    stateMutability: "view",
+    inputs: [{ name: "_planId", type: "uint256" }],
+    outputs: [{ name: "", type: "address[]" }],
+  },
+  {
+    name: "getPlanCount",
+    type: "function",
+    stateMutability: "view",
+    inputs: [],
+    outputs: [{ name: "", type: "uint256" }],
+  },
+  {
+    name: "nextPlanId",
+    type: "function",
+    stateMutability: "view",
+    inputs: [],
+    outputs: [{ name: "", type: "uint256" }],
+  },
+  {
+    name: "minInterval",
+    type: "function",
+    stateMutability: "view",
+    inputs: [],
+    outputs: [{ name: "", type: "uint256" }],
+  },
+  // ─── Events ───
+  {
+    name: "PlanCreated",
+    type: "event",
+    inputs: [
+      { name: "planId", type: "uint256", indexed: true },
+      { name: "merchant", type: "address", indexed: true },
+      { name: "token", type: "address", indexed: true },
+      { name: "price", type: "uint256", indexed: false },
+      { name: "interval", type: "uint256", indexed: false },
+      { name: "name", type: "string", indexed: false },
+    ],
+  },
+  {
+    name: "Subscribed",
+    type: "event",
+    inputs: [
+      { name: "planId", type: "uint256", indexed: true },
+      { name: "subscriber", type: "address", indexed: true },
+      { name: "nextPaymentAt", type: "uint256", indexed: false },
+    ],
+  },
+  {
+    name: "SubscriptionCharged",
+    type: "event",
+    inputs: [
+      { name: "planId", type: "uint256", indexed: true },
+      { name: "subscriber", type: "address", indexed: true },
+      { name: "merchant", type: "address", indexed: true },
+      { name: "amount", type: "uint256", indexed: false },
+      { name: "nextPaymentAt", type: "uint256", indexed: false },
+    ],
+  },
+  {
+    name: "SubscriptionCancelled",
+    type: "event",
+    inputs: [
+      { name: "planId", type: "uint256", indexed: true },
+      { name: "subscriber", type: "address", indexed: true },
+    ],
+  },
+  {
+    name: "PlanDeactivated",
+    type: "event",
+    inputs: [{ name: "planId", type: "uint256", indexed: true }],
+  },
+] as const;
